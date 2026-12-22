@@ -1,0 +1,140 @@
+---
+import { useTranslations } from "../i18n";
+const t = useTranslations(Astro.currentLocale);
+---
+
+<header>
+  <div class="top-bar">
+    <div class="logo-area">
+      <a href="/" class="brand">
+        <img src="/logo.webp" alt="Shin PCB Manufacturer Logo" class="logo-img" />
+        <span>{t.site.name}</span>
+      </a>
+      <span class="slogan">{t.site.slogan}</span>
+    </div>
+    <div class="utility-area">
+      <div class="lang-switch">
+        <select aria-label="Language">
+          <option value="en" selected>EN</option>
+          <option value="zh">中文</option>
+        </select>
+      </div>
+      <a href={`mailto:${t.site.email}`} class="email">{t.site.email}</a>
+    </div>
+  </div>
+  
+  <nav class="main-nav">
+    <a href="/" target="_blank" rel="noopener noreferrer">{t.nav.home}</a>
+    <a href="/about" target="_blank" rel="noopener noreferrer">{t.nav.about}</a>
+    <a href="/products" target="_blank" rel="noopener noreferrer">{t.nav.products}</a>
+    <a href="/faq" target="_blank" rel="noopener noreferrer">{t.nav.faq}</a>
+    <a href="/blogs" target="_blank" rel="noopener noreferrer">{t.nav.blogs}</a>
+    <a href="/contact" target="_blank" rel="noopener noreferrer">{t.nav.contact}</a>
+  </nav>
+</header>
+
+<style>
+  header {
+    font-family: "Times New Roman", Times, serif;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  header a,
+  header span,
+  header select,
+  header nav a {
+    font-family: "Times New Roman", Times, serif;
+  }
+
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .logo-area {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: #111827;
+    text-decoration: none;
+  }
+
+  .logo-img {
+    height: 40px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  /* 👇 Slogan 加黑、加深 */
+  .slogan {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 0.95rem;
+    font-weight: 900;
+    color: #1f4db0;
+    letter-spacing: 0.5px;
+    -webkit-text-stroke: 0.25px #000;
+    text-shadow: 0.2px 0 0 #000;
+  }
+
+  .utility-area {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 0.95rem;
+  }
+
+  .lang-switch select {
+    font-family: "Times New Roman", Times, serif;
+    padding: 4px 8px;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    background: #fff;
+    font-size: 0.95rem;
+  }
+
+  .email {
+    color: #374151;
+    text-decoration: none;
+  }
+
+  .email:hover {
+    text-decoration: underline;
+  }
+
+  .main-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 44px; /* 字号变大后稍微收一点间距，避免挤到换行 */
+    padding: 16px 20px;
+    flex-wrap: wrap;
+    border-top: 1px solid #f3f4f6;
+  }
+
+  /* 👇 导航字号加大（原来 1.2rem） */
+  .main-nav a {
+    color: #1f2937;
+    text-decoration: none;
+    font-family: "Times New Roman", Times, serif;
+    font-weight: 700;
+    font-size: 1.35rem;
+    transition: color 0.2s;
+  }
+
+  .main-nav a:hover {
+    color: #2563eb;
+  }
+</style>

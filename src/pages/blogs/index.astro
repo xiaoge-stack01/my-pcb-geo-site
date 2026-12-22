@@ -1,0 +1,109 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { useTranslations } from '../../i18n';
+import { getCollection } from 'astro:content';
+
+const t = useTranslations(Astro.currentLocale);
+
+const posts = await getCollection('blog');
+
+const latestPosts = [...posts]
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 15);
+
+const hotPosts = [...posts]
+  .sort((a, b) => {
+    if (a.data.isHot !== b.data.isHot) return a.data.isHot ? -1 : 1;
+    return b.data.pubDate.valueOf() - a.data.pubDate.valueOf();
+  })
+  .slice(0, 15);
+
+const formatDate = (date: Date) => {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+};
+---
+
+<Layout title={`Blogs | ${t.site.name}`} description="Technical articles about PCB design, manufacturing, assembly and quality from Shin.">
+  <main class="blogs-container">
+    <h1>Blogs</h1>
+
+    <section class="blog-section">
+      <h2>Hot</h2>
+      <ul class="post-list">
+        {hotPosts.map((post) => (
+          <li>
+            <a href={`/blogs/${post.id}`} target="_blank" rel="noopener noreferrer">
+              {post.data.title}
+            </a>
+            <span class="post-date">({formatDate(post.data.pubDate)})</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="blog-section">
+      <h2>New</h2>
+      <ul class="post-list">
+        {latestPosts.map((post) => (
+          <li>
+            <a href={`/blogs/${post.id}`} target="_blank" rel="noopener noreferrer">
+              {post.data.title}
+            </a>
+            <span class="post-date">({formatDate(post.data.pubDate)})</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <p class="more-link">
+      <a href="/blogs/archive">More&lt;&lt;</a>
+    </p>
+  </main>
+</Layout>
+
+<style>
+  .blogs-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 48px 20px 80px;
+    font-family: "Times New Roman", Times, serif;
+    color: #1f2937;
+    line-height: 1.7;
+  }
+  .blogs-container h1,
+  .blogs-container h2,
+  .blogs-container a,
+  .blogs-container span {
+    font-family: "Times New Roman", Times, serif;
+  }
+
+  h1 { font-size: 2.5rem; margin-bottom: 32px; text-align: center; }
+  .blog-section { margin-bottom: 40px; }
+  .blog-section h2 { font-size: 1.5rem; margin-bottom: 16px; border-bottom: 1px solid #e5e7eb; padding-bottom: 8px; }
+
+  .post-list { list-style: none; padding: 0; margin: 0; }
+  .post-list li {
+    position: relative;
+    padding-left: 22px;
+    margin-bottom: 12px;
+    font-size: 1.05rem;
+  }
+  .post-list li::before {
+    content: "◆";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #2563eb;
+    font-size: 0.85rem;
+  }
+
+  .post-list a { color: #2563eb; text-decoration: none; font-weight: 500; }
+  .post-list a:hover { text-decoration: underline; }
+  .post-date { color: #6b7280; font-size: 0.92rem; margin-left: 8px; }
+
+  .more-link { text-align: center; margin-top: 32px; }
+  .more-link a { color: #111827; font-weight: 700; text-decoration: underline; }
+</style>

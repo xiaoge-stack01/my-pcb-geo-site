@@ -1,0 +1,296 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { useTranslations } from '../i18n';
+
+const t = useTranslations(Astro.currentLocale);
+
+const contactSchema = {
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  "name": `Contact ${t.site.name}`,
+  "url": "https://my-pcb-geo-site.pages.dev/contact",
+  "mainEntity": {
+    "@type": "Organization",
+    "name": t.site.name,
+    "legalName": t.site.legalName,
+    "email": t.site.email,
+    "telephone": t.site.phone,
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "3rd Floor, Factory Building 2, Shichang Road, Lezhujiao, Huangmabu Community, Hangcheng Subdistrict, Bao’an District",
+      "addressLocality": "Shenzhen",
+      "addressRegion": "Guangdong",
+      "postalCode": t.site.zipCode,
+      "addressCountry": "CN"
+    },
+    "sameAs": [
+      t.social.facebook,
+      t.social.linkedin,
+      t.social.instagram,
+      t.social.twitter
+    ]
+  }
+};
+---
+
+<Layout
+  title={`Contact Us | ${t.site.name}`}
+  description="Contact Shin for PCB fabrication and PCBA assembly quotes. Send your Gerber, BOM and quantity. Located in Shenzhen, China."
+  schema={contactSchema}
+>
+  <main class="contact-container">
+    <h1>Contact Us</h1>
+
+    <p class="lead">
+      Send your Gerber files, BOM and quantity for a quote. Our sales engineers usually reply within <strong>2 business hours</strong> during office hours.
+    </p>
+
+    <!-- 联系方式主体：左右对称两栏 -->
+    <div class="contact-grid">
+      <!-- 左侧栏：公司地址与 WhatsApp 按钮 -->
+      <section class="contact-card">
+        <h2>Company Information</h2>
+        <p class="company-name"><strong>{t.site.legalName}</strong></p>
+
+        <p>
+          <strong>Address:</strong><br />
+          3rd Floor, Factory Building 2, Shichang Road,<br />
+          Lezhujiao, Huangmabu Community, Hangcheng Subdistrict,<br />
+          Bao’an District, Shenzhen, Guangdong, China
+        </p>
+        <p><strong>Zip Code:</strong> {t.site.zipCode}</p>
+
+        <p>
+          <strong>Email:</strong>
+          <a href={`mailto:${t.site.email}?subject=PCB%20%26%20PCBA%20Quote%20Request`}>{t.site.email}</a>
+        </p>
+        <p>
+          <strong>Phone:</strong>
+          <a href={`tel:${t.site.phone.replace(/[^+\d]/g, '')}`}>{t.site.phone}</a>
+        </p>
+        <p><strong>WeChat:</strong> {t.site.wechat}</p>
+        <p>
+          <strong>WhatsApp:</strong>
+          <a href="https://wa.me/8613823210587" target="_blank" rel="noopener noreferrer">
+            {t.site.whatsapp}
+          </a>
+        </p>
+
+        <!-- 左侧按钮：Chat on WhatsApp -->
+        <div class="quick-actions">
+          <a class="btn" href="https://wa.me/8613823210587" target="_blank" rel="noopener noreferrer">
+            Chat on WhatsApp
+          </a>
+        </div>
+      </section>
+
+      <!-- 右侧栏：询价准备与 Email 按钮 -->
+      <section class="contact-card">
+        <h2>What to Send for a Quote</h2>
+
+        <h3>For Bare PCB Fabrication</h3>
+        <ul>
+          <li>Gerber files RS-274X with aperture list</li>
+          <li>Excellon drill file and drill tool list</li>
+          <li>Substrate / material requirements</li>
+          <li>Quantity and target lead time</li>
+        </ul>
+
+        <h3>For PCB Assembly (PCBA)</h3>
+        <ul>
+          <li>Gerber files (copper, solder paste, silkscreen layers)</li>
+          <li>Pick &amp; Place (Centroid) file</li>
+          <li>Bill of Materials (BOM)</li>
+          <li>Quantity and target lead time</li>
+        </ul>
+
+        <!-- 右侧按钮：Email Us for a Quote -->
+        <div class="quick-actions">
+          <a class="btn" href={`mailto:${t.site.email}?subject=PCB%20%26%20PCBA%20Quote%20Request`}>
+            Email Us for a Quote
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <!-- 工作时间 -->
+    <section class="office-hours">
+      <h2>Office Hours</h2>
+      <ul>
+        <li><strong>Sales &amp; Support:</strong> Monday – Friday, 8:30 AM – 5:30 PM (GMT+8)</li>
+        <li><strong>Manufacturing Facility:</strong> 24 hours a day</li>
+        <li>Closed on weekends and major Chinese public holidays.</li>
+      </ul>
+    </section>
+
+    <!-- 社交链接 -->
+    <section class="social-links">
+      <h2>Follow Us</h2>
+      <ul>
+        <li><a href={t.social.facebook} target="_blank" rel="noopener noreferrer">Facebook</a></li>
+        <li><a href={t.social.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href={t.social.instagram} target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        <li><a href={t.social.twitter} target="_blank" rel="noopener noreferrer">Twitter</a></li>
+      </ul>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .contact-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 48px 20px 80px;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 1.07rem;
+    color: #1f2937;
+    line-height: 1.75;
+  }
+
+  .contact-container h1,
+  .contact-container h2,
+  .contact-container h3,
+  .contact-container p,
+  .contact-container a,
+  .contact-container li,
+  .contact-container ul,
+  .contact-container strong,
+  .contact-container .btn {
+    font-family: "Times New Roman", Times, serif;
+  }
+
+  h1 {
+    font-size: 2.33rem;
+    text-align: center;
+    margin-bottom: 16px;
+    color: #111827;
+  }
+
+  .lead {
+    text-align: center;
+    font-size: 1.19rem;
+    color: #374151;
+    max-width: 780px;
+    margin: 0 auto 40px;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+
+  .contact-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 24px;
+    background: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+  }
+
+  .contact-card h2 {
+    font-size: 1.35rem;
+    margin-top: 0;
+    margin-bottom: 16px;
+    color: #111827;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 8px;
+  }
+
+  .contact-card h3 {
+    font-size: 1.16rem;
+    margin: 18px 0 8px;
+    color: #111827;
+  }
+
+  .company-name {
+    font-size: 1.12rem;
+    margin-bottom: 16px;
+  }
+
+  .contact-card p {
+    margin: 8px 0;
+    font-size: 1.07rem;
+  }
+
+  .contact-card ul,
+  .office-hours ul {
+    padding-left: 22px;
+    margin: 8px 0;
+    font-size: 1.07rem;
+  }
+
+  .contact-card li,
+  .office-hours li {
+    margin-bottom: 6px;
+  }
+
+  .contact-card a,
+  .office-hours a {
+    color: #2563eb;
+    text-decoration: none;
+  }
+
+  .contact-card a:hover,
+  .office-hours a:hover {
+    text-decoration: underline;
+  }
+
+  .quick-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: auto;
+    padding-top: 22px;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 11px 24px;
+    background: #2563eb;
+    color: #fff !important;
+    border-radius: 6px;
+    text-decoration: none !important;
+    font-weight: 700;
+    font-size: 1.07rem;
+    text-align: center;
+    transition: background 0.2s;
+  }
+
+  .btn:hover {
+    background: #1d4ed8;
+    text-decoration: none !important;
+  }
+
+  .office-hours,
+  .social-links {
+    border-top: 1px solid #e5e7eb;
+    padding-top: 28px;
+    margin-top: 12px;
+  }
+
+  .office-hours h2,
+  .social-links h2 {
+    font-size: 1.35rem;
+    margin-bottom: 14px;
+    color: #111827;
+  }
+
+  .social-links ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .social-links a {
+    color: #2563eb;
+    font-weight: 700;
+    text-decoration: underline;
+    font-size: 1.07rem;
+  }
+</style>

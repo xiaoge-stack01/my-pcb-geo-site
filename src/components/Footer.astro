@@ -1,0 +1,129 @@
+---
+import { useTranslations } from "../i18n";
+const t = useTranslations(Astro.currentLocale);
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-col">
+      <h3>{t.footer.contactUs}</h3>
+      <p><strong>{t.site.legalName}</strong></p>
+      <p>Email: <a href={`mailto:${t.site.email}`}>{t.site.email}</a></p>
+      <p>Phone: {t.site.phone}</p>
+      <p>WeChat: {t.site.wechat}</p>
+      <p>WhatsApp: {t.site.whatsapp}</p>
+    
+    </div>
+    
+    <div class="footer-col">
+      <h3>{t.footer.quickLinks}</h3>
+      <ul>
+        <li><a href="/about">{t.nav.about}</a></li>
+        <li><a href="/products">{t.nav.products}</a></li>
+        <li><a href="/faq">{t.nav.faq}</a></li>
+        <li><a href="/contact">{t.nav.contact}</a></li>
+        <li><a href="/privacy-policy">{t.footer.privacy}</a></li>
+      </ul>
+    </div>
+    
+    <div class="footer-col">
+      <h3>{t.footer.followUs}</h3>
+      <ul>
+        <li><a href={t.social.facebook} target="_blank" rel="noopener noreferrer">Facebook</a></li>
+        <li><a href={t.social.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href={t.social.instagram} target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        <li><a href={t.social.twitter} target="_blank" rel="noopener noreferrer">Twitter</a></li>
+      </ul>
+    </div>
+  </div>
+  
+  <div class="footer-bottom">
+    <p>© {year} {t.site.name}. {t.footer.rights}</p>
+  </div>
+</footer>
+
+<style>
+  footer {
+    font-family: "Times New Roman", Times, serif;
+    background-color: #f9fafb;
+    border-top: 1px solid #e5e7eb;
+    padding: 40px 20px 22px;
+    color: #374151;
+  }
+
+  footer h3,
+  footer p,
+  footer li,
+  footer a,
+  footer strong {
+    font-family: "Times New Roman", Times, serif;
+  }
+
+  .footer-content {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 28px 64px;
+  }
+
+  .footer-col {
+    text-align: left;
+    flex: 0 1 auto;
+    min-width: 180px;
+  }
+
+  .footer-col h3 {
+    font-size: 1.1rem;
+    color: #111827;
+    margin-bottom: 14px;
+  }
+
+  .footer-col p,
+  .footer-col li {
+    font-size: 0.96rem;
+    line-height: 1.55;
+    margin-bottom: 6px;
+  }
+
+  .footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .footer-col a {
+    color: #4b5563;
+    text-decoration: none;
+  }
+
+  .footer-col a:hover {
+    color: #2563eb;
+    text-decoration: underline;
+  }
+
+  .footer-bottom {
+    max-width: 1000px;
+    margin: 28px auto 0;
+    padding-top: 20px;
+    border-top: 1px solid #e5e7eb;
+    text-align: center;
+    font-size: 0.88rem;
+    color: #6b7280;
+  }
+
+  @media (max-width: 768px) {
+    .footer-content {
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+    .footer-col {
+      text-align: left;
+      min-width: 0;
+    }
+  }
+</style>

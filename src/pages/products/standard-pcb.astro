@@ -1,0 +1,58 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { useTranslations } from '../../i18n';
+import { Image } from 'astro:assets';
+
+import bannerImg from '../../assets/standard-pcb-banner.webp';
+import detailImg from '../../assets/standard-pcb-detail.webp';
+
+const t = useTranslations(Astro.currentLocale);
+---
+
+<Layout title={`Standard PCB Fabrication | ${t.site.name}`} description="Standard PCB manufacturing: 1-10 layers, FR-4, Aluminum, CEM-1/3, 4/4mil min trace/space, 40,000 m²/month.">
+  <main class="page">
+    <h1>Standard PCB Fabrication</h1>
+    <p>High quality PCB made in Shenzhen at a competitive price, with no limit on technology or quantity.</p>
+
+    <!-- Key Capabilities 上方宽幅图 -->
+    <div class="sub-banner">
+      <Image src={bannerImg} alt="Standard PCB Manufacturing at Shin" class="banner-img" />
+    </div>
+
+    <h2>Key Capabilities</h2>
+    <ul>
+      <li><strong>Layer count:</strong> 1, 2, 4, up to 10 layers</li>
+      <li><strong>Materials:</strong> FR-4, CEM-1, Aluminum, etc.</li>
+      <li><strong>Finished copper:</strong> 0.5–10 oz</li>
+      <li><strong>Min. line width/space:</strong> 4mil / 0.1mm</li>
+      <li><strong>Board thickness:</strong> 0.4mm – 2.4mm</li>
+      <li><strong>Surface finish:</strong> HASL, OSP, Immersion Gold</li>
+      <li><strong>Quality standard:</strong> IPC Class II</li>
+      <li><strong>Manufacturing capacity:</strong> 40,000 m² per month</li>
+    </ul>
+
+    <!-- 页尾产品图 -->
+    <div class="detail-img-wrapper">
+      <Image src={detailImg} alt="Standard Multilayer PCB Product" class="detail-img" />
+    </div>
+
+    <p class="cta"><a href="/contact">Request a quote for your Standard PCB project &rarr;</a></p>
+  </main>
+</Layout>
+
+<style>
+  .page { max-width: 800px; margin: 0 auto; padding: 48px 20px 80px; font-family: system-ui, sans-serif; line-height: 1.7; color: #1f2937; }
+  h1 { font-size: 2rem; margin-bottom: 16px; }
+  h2 { font-size: 1.3rem; margin-top: 32px; margin-bottom: 12px; }
+  li { margin-bottom: 6px; }
+
+  .sub-banner { margin: 28px 0 24px; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08); }
+  .banner-img { width: 100%; height: 240px; object-fit: cover; display: block; }
+
+  .detail-img-wrapper { margin: 36px 0 20px; text-align: center; }
+  .detail-img { display: block; max-width: 600px; width: 100%; height: auto; margin: 0 auto; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08); }
+
+  .cta { margin-top: 20px; }
+  .cta a { color: #2563eb; font-weight: 600; text-decoration: none; }
+  .cta a:hover { text-decoration: underline; }
+</style>

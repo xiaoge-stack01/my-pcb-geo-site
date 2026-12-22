@@ -1,0 +1,593 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { useTranslations } from '../i18n';
+import { Image } from 'astro:assets';
+
+// 导入图片（请确保文件名与 src/assets/ 中的文件一致）
+import bannerImg from '../assets/products-banner.webp';
+import standardImg from '../assets/standard-pcb.webp';
+import advancedImg from '../assets/advanced-pcb.webp';
+import prototypeImg from '../assets/prototype-pcb.webp';
+import assemblyImg from '../assets/pcba-assembly.webp';
+import facPcbImg from '../assets/facilities-pcb.webp';
+import facPcbaImg from '../assets/facilities-pcba.webp';
+import qualityImg from '../assets/quality-mgmt.webp';
+import certsImg from '../assets/certifications.webp';
+
+const t = useTranslations(Astro.currentLocale);
+
+// 👇 新增：页面级 OfferCatalog Schema
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "OfferCatalog",
+  "name": "Shin PCB & PCBA Manufacturing Services",
+  "url": "https://my-pcb-geo-site.pages.dev/products",
+  "itemListElement": [
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "Standard PCB Fabrication",
+        "description": "1-10 layer PCBs with FR-4, Aluminum, CEM-1/3 materials, 4/4mil min trace/space, up to 40,000 m²/month capacity.",
+        "url": "https://my-pcb-geo-site.pages.dev/products/standard-pcb"
+      }
+    },
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "Advanced PCB Fabrication",
+        "description": "1-50 layer PCBs, HDI, heavy copper 0.5-18 oz, 2/2mil min trace/space, Rogers and Polyimide materials.",
+        "url": "https://my-pcb-geo-site.pages.dev/products/advanced-pcb"
+      }
+    },
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "Quickturn / Prototype PCB",
+        "description": "Fast-turn prototype fabrication as quick as 1 day, no minimum order, free panelization.",
+        "url": "https://my-pcb-geo-site.pages.dev/products/prototype-pcb"
+      }
+    },
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "PCB Assembly (PCBA)",
+        "description": "Turnkey and kitted SMT, thru-hole and mixed assembly with 15 SMT lines, AOI, X-ray and functional testing.",
+        "url": "https://my-pcb-geo-site.pages.dev/products#assembly"
+      }
+    }
+  ]
+};
+---
+
+<Layout title={`Products & Services | ${t.site.name}`} description="Explore Shin's comprehensive PCB fabrication and PCBA assembly capabilities, including standard, advanced, and prototype PCBs." schema={serviceSchema}>
+  <main class="products-container">
+    
+    <!-- 1. 页首宽幅 Banner 图 -->
+    <div class="hero-banner">
+      <Image src={bannerImg} alt="Shin PCB Manufacturing Capabilities" width={1200} class="banner-img" />
+    </div>
+
+    <!-- 2. Products and Services 总览模块（包含文字描述 + 页内导航框，底部才是分割细线） -->
+    <section id="overview" class="section overview">
+      <h1>Products and Services</h1>
+      <p class="lead">
+        As a buyer or design engineer, finding high quality, competitively priced printed circuit board solutions may be a challenge. Shin offers you cost-effective manufacturing services for your project or end product with a dedicated team of PCB professionals and fully equipped production facilities.
+      </p>
+
+      <!-- 页内快捷导航（属于本模块，放在分割线之前） -->
+       <nav class="page-nav" id="page-nav">
+        <a href="#fabrication">PCB Fabrication</a>
+        <a href="#assembly">PCB Assembly</a>
+        <a href="#capabilities">Manufacturing Capabilities</a>
+        <a href="#facilities">Facilities & Equipments</a>
+        <a href="#quality">Quality Management</a>
+        <a href="#certifications">Certifications</a>
+      </nav>
+    </section>
+
+    <!-- 3. PCB Fabrication -->
+    <section id="fabrication" class="section">
+      <h2>PCB Fabrication</h2>
+      <p>We provide comprehensive PCB manufacturing services tailored to your specific needs, from standard boards to complex designs.</p>
+      
+      <div class="product-grid">
+        <!-- 标准板 -->
+        <div class="product-card">
+          <div class="card-image"><Image src={standardImg} alt="Standard PCB" width={400} class="card-img" /></div>
+          <div class="card-content">
+            <h3>Standard PCB</h3>
+            <p>High quality PCB made in Shenzhen at a competitive price. No limit on technology or quantity.</p>
+            <ul>
+              <li>Layer count: 1-10 Layers</li>
+              <li>Materials: FR4, Aluminum, CEM-3, CEM-1</li>
+              <li>Finished copper: 1-6 oz</li>
+              <li>Min line trace/space: 4/4mil (0.1mm)</li>
+            </ul>
+            <a href="/products/standard-pcb" target="_blank" rel="noopener noreferrer" class="btn-link">Learn more about Standard PCB &rarr;</a>
+          </div>
+        </div>
+
+        <!-- 高级板 -->
+        <div class="product-card">
+          <div class="card-image"><Image src={advancedImg} alt="Advanced PCB" width={400} class="card-img" /></div>
+          <div class="card-content">
+            <h3>Advanced PCB Fabrication</h3>
+            <p>Complex requirements applying to aerospace, 5G, Electrical vehicles, medical, etc.</p>
+            <ul>
+              <li>Layer count: 1-50 Layers</li>
+              <li>Materials: FR-4, Rogers, Polyimide</li>
+              <li>Finished copper: 0.5-18 oz</li>
+              <li>Min line trace/space: 2/2mil (0.05mm)</li>
+            </ul>
+            <a href="/products/advanced-pcb" target="_blank" rel="noopener noreferrer" class="btn-link">Learn more about Advanced PCB &rarr;</a>
+          </div>
+        </div>
+
+        <!-- 快样/打样板 -->
+        <div class="product-card">
+          <div class="card-image"><Image src={prototypeImg} alt="Prototype PCB" width={400} class="card-img" /></div>
+          <div class="card-content">
+            <h3>Quickturn / Prototype PCB</h3>
+            <p>Whether you need Prototypes or full scale Mass Production, we provide services to fit your needs.</p>
+            <ul>
+              <li>Fast-turn: As quick as 1 Day</li>
+              <li>Same premium processes as mass production</li>
+              <li>No Minimum Order</li>
+              <li>Free panelization service</li>
+            </ul>
+            <a href="/products/prototype-pcb" target="_blank" rel="noopener noreferrer" class="btn-link">Learn more about Prototype PCB &rarr;</a>
+          </div>
+        </div>
+       </div>
+       <p class="back-to-nav"><a href="#page-nav">↑ Back to navigation</a></p>
+    </section>
+
+    <!-- 4. PCB Assembly -->
+    <section id="assembly" class="section">
+      <div class="assembly-image-wrapper">
+        <Image src={assemblyImg} alt="PCBA Assembly Line" width={800} class="wide-img" />
+      </div>
+      
+      <h2>PCB Assembly</h2>
+      <p>
+        We offer full turnkey and partial turnkey services of PCB Assembly, including manufacturing bare circuit boards, sourcing materials and components, assembly, inspection and testing, packaging and delivery.
+      </p>
+      <p>With the latest equipment and cutting-edge technologies, our PCB assembly capabilities include:</p>
+      <ul>
+        <li><strong>Surface Mount Technology (SMT)</strong></li>
+        <li><strong>Thru-hole</strong></li>
+        <li><strong>Mixed technology</strong> (SMT with Thru-hole) for single and double-sided placement</li>
+        <li>SMT Passive Down to 01005 size</li>
+      </ul>
+      <p class="back-to-nav"><a href="#page-nav">↑ Back to navigation</a></p>
+    </section>
+
+    <!-- 5. Capabilities 能力参数区 -->
+    <section id="capabilities" class="section">
+      <h2>Manufacturing Capabilities</h2>
+      
+      <!-- 5.1 PCB Making Capabilities 表 -->
+      <div class="capability-block">
+        <h3>PCB Making Capabilities</h3>
+        <p>Our full PCB making capabilities are designed to meet stringent requirements across various industries.</p>
+        
+        <div class="table-responsive">
+          <table class="cap-table">
+            <thead>
+              <tr>
+                <th>Items</th>
+                <th>Standard PCB</th>
+                <th>Advanced PCB</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Manufacturing Capacity</td><td>40,000 m² per month</td><td>40,000 m² per month</td></tr>
+              <tr><td>Layer</td><td>1, 2, 4, up to 10 layers</td><td>1, 2, 4, up to 50 layers</td></tr>
+              <tr><td>Material</td><td>FR-4, CEM-1, Aluminum, etc.</td><td>FR-4 (Normal to high Tg), High CTI FR-4, CEM-1, CEM-3, Polyimide (PI), Rogers, Glass Epoxy, Aluminum Base, RoHS Compliant, RF, etc.</td></tr>
+              <tr><td>PCB Type</td><td>Rigid</td><td>Rigid, Flexible, Rigid-Flexible</td></tr>
+              <tr><td>Min. Core Thickness</td><td>4mil/0.1mm (2-12 layer), 2mil/0.05mm (≥13 layer)</td><td>4mil/0.1mm (2-12 layer), 2mil/0.06mm (≥13 layer)</td></tr>
+              <tr><td>Prepreg Type</td><td>1080, 2116, 765-8, 106, 3313, 2165, 1500</td><td>1080, 2116, 765-8, 106, 3313, 2165, 1500</td></tr>
+              <tr><td>Max Board Size</td><td>26'' × 20.8'' / 650mm × 520mm</td><td>Customizable</td></tr>
+              <tr><td>Board Thickness</td><td>0.4mm/16mil – 2.4mm/96mil</td><td>0.2mm/8mil – 10.0mm/400mil</td></tr>
+              <tr><td>Thickness Tolerance</td><td>±0.1mm (Board Thickness &lt;1.0mm); ±10% (Board Thickness ≥1.0mm)</td><td>±0.1mm (Board Thickness &lt;1.0mm); ±4% (Board Thickness ≥1.0mm)</td></tr>
+              <tr><td>Dimensional Deviation</td><td>±0.13mm/5.2mil</td><td>±0.10mm/4mil</td></tr>
+              <tr><td>Warping Angle</td><td>0.75%</td><td>0.75%</td></tr>
+              <tr><td>Copper Thickness</td><td>0.5–10 oz</td><td>0.5–18 oz</td></tr>
+              <tr><td>Copper Thickness Tolerance</td><td>±0.25 oz</td><td>±0.25 oz</td></tr>
+              <tr><td>Min. Line Width/Space</td><td>4mil/0.1mm</td><td>2mil/0.05mm</td></tr>
+              <tr><td>Min. Drill Hole Diameter</td><td>8mil/0.2mm (mechanical)</td><td>4mil/0.1mm (laser), 6mil/0.15mm (mechanical)</td></tr>
+              <tr><td>PTH Wall Thickness</td><td>≥18μm</td><td>≥20μm</td></tr>
+              <tr><td>PTH Hole Tolerance</td><td>±3mil/0.076mm</td><td>±2mil/0.05mm</td></tr>
+              <tr><td>NPTH Hole Tolerance</td><td>±2mil/0.05mm</td><td>±1.5mil/0.04mm</td></tr>
+              <tr><td>Max. Aspect Ratio</td><td>12:1</td><td>15:1</td></tr>
+              <tr><td>Min. Blind/Buried Via</td><td>4mil/0.1mm</td><td>4mil/0.1mm</td></tr>
+              <tr><td>Surface Finish</td><td>HASL, OSP, Immersion Gold</td><td>HASL, OSP, Nickel, Immersion Gold, Imm Tin, Imm Silver, etc.</td></tr>
+              <tr><td>Solder Mask</td><td>Green, Red, White, Yellow, Blue, Black</td><td>Green, Red, White, Yellow, Blue, Black, Orange, Purple, etc. Customizable</td></tr>
+              <tr><td>Solder Mask Offset</td><td>±3mil/0.076mm</td><td>±2mil/0.05mm</td></tr>
+              <tr><td>Silkscreen Color</td><td>Green, Red, White, Yellow, Blue, Black</td><td>Green, Blue, Black, White, Red, Purple, Transparent, Grey, Yellow, Orange, etc. Customizable</td></tr>
+              <tr><td>Silkscreen Min. Line Width</td><td>0.006'' or 0.15mm</td><td>0.006'' or 0.15mm</td></tr>
+              <tr><td>Impedance Control</td><td>±10%</td><td>±5%</td></tr>
+              <tr><td>Hole Location Tolerance</td><td>±0.05mm, ±0.13mm (2nd drilled hole to 1st hole location)</td><td>±0.05mm, ±0.13mm (2nd drilled hole to 1st hole location)</td></tr>
+              <tr><td>PCB Cutting</td><td>Shear, V-Score, Tab-routed</td><td>Shear, V-Score, Tab-routed</td></tr>
+              <tr><td>Tests and Inspection</td><td>A.O.I., Fly Probe Testing, ET Test, Microsection Inspection, Solderability Test, Impedance Test, etc.</td><td>A.O.I., Fly Probe Testing, ET Test, Microsection Inspection, Solderability Test, Impedance Test, etc.</td></tr>
+              <tr><td>Quality Standard</td><td>IPC Class II</td><td>IPC Class II, IPC Class III</td></tr>
+              <tr><td>Certification</td><td>UL, ISO 9001:2015, ISO 14001:2015, TS16949:2016, RoHS, etc.</td><td>UL, ISO 9001:2015, ISO 14001:2015, TS16949:2016, AS9100, RoHS, etc.</td></tr>
+            </tbody>
+          </table>
+        </div>
+       </div>
+
+      <!-- 5.2 PCB Assembly Capabilities 表 -->
+      <div class="capability-block">
+        <h3>PCB Assembly Capabilities</h3>
+        <p>We provide comprehensive PCBA services tailored to your specific project needs.</p>
+        
+        <div class="table-responsive">
+          <table class="cap-table">
+            <thead>
+              <tr>
+                <th>PCBA Process Capability</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Services</td><td>Turnkey — from bare board manufacturing, component sourcing, assembly, packaging, and delivery; Kitted / Partial Turnkey — partial processes above according to customer requirements.</td></tr>
+              <tr><td>Facilities</td><td>15 in-house SMT lines, 3 in-house through-hole lines, 3 in-house final assembly lines</td></tr>
+              <tr><td>Types</td><td>SMT, Thru-hole, Mixed (SMT/Thru-hole), Single or double-sided placement</td></tr>
+              <tr><td>Lead Time</td><td>Quickturn, Prototype or small amount: 3–7 work days (all parts ready). Mass Order: 7–28 work days (all parts ready); scheduled delivery available</td></tr>
+              <tr><td>Testing on Products</td><td>X-ray Inspection, ICT (In-Circuit Testing), 100% BGA X-Ray Inspection, AOI Testing (Automated Optical Inspection), Testing Jig/Mold, Functional Test, Counterfeit Component Inspection (for kitted assembly type), etc.</td></tr>
+              <tr><td>PCB Specifications</td><td>Rigid, Metal Core, Flexible, Flex-Rigid</td></tr>
+              <tr><td>Quantity</td><td>MOQ: 1 pc. Prototype, small order, mass production</td></tr>
+              <tr><td>Parts Procurement</td><td>Turnkey, Kitted / Partial Turnkey</td></tr>
+              <tr><td>Stencils</td><td>Laser cut stainless steel; nano-coating available</td></tr>
+              <tr><td>Soldering Types</td><td>Leaded, Lead-free, RoHS Compliant, No-clean and Water Clean Fluxes</td></tr>
+              <tr><td>Files Needed</td><td>PCB: Gerber files (CAM, PCB, PCBDOC); Components: Bill of Materials (BOM List); Assembly: Pick &amp; Place file</td></tr>
+              <tr><td>PCB Panel Size</td><td>Min. Size: 0.25'' × 0.25'' (6mm × 6mm); Max. Size: 48'' × 24'' (1200mm × 600mm)</td></tr>
+              <tr><td>Components Details</td><td>Passive down to 01005 size; BGA and Ultra-Fine (uBGA); Leadless Chip Carriers/CSP; QFN; QFP; PLCC; SOIC; Package-On-Package (PoP); Small Chip Package (Fine Pitch to 0.02mm/0.8 mils); Double-sided SMT Assembly; Automatic placement of Ceramic BGA, Plastic BGA, MBGA; Removing &amp; replacing BGA's &amp; MBGA's down to 0.35mm pitch, up to 45mm; BGA Repair and Reball; Part Removal and Replacement; Cable and Wire</td></tr>
+              <tr><td>Component Package</td><td>Cut Tape, Tube, Reels, Partial Reel, Tray, Bulk, Loose Parts</td></tr>
+              <tr><td>Quality</td><td>IPC Class II / IPC Class III</td></tr>
+              <tr><td>Other Capabilities</td><td>DFM Analysis, Aqueous Cleaning, Conformal Coating, PCB Testing Services</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p class="back-to-nav"><a href="#page-nav">↑ Back to navigation</a></p>
+    </section>
+
+    <!-- 6. Facilities and Equipments -->
+    <section id="facilities" class="section">
+      <h2>Facilities & Equipments</h2>
+      <p>
+        Shin's monthly capability is 40,000 m² for PCB and 15 product lines for PCBA. Our manufacturing facilities operate 24 hours a day with fully automated production lines to ensure high quality and consistency.
+      </p>
+
+      <!-- 子模块 1：PCB Making -->
+      <div class="facility-block">
+        <h3>PCB Making Facilities & Equipment</h3>
+        <p>
+          Our 24-hour facilities and the latest PCB fabrication equipment allow us to provide fast and flexible lead times to meet our customers' tight project deadlines. Equipped with automated production lines, advanced drilling, and precision imaging systems, our plants in Shenzhen, Dongguan, and Jiangxi deliver high-quality bare PCBs with consistent reliability.
+        </p>
+        <div class="facility-img-wrapper">
+          <Image src={facPcbImg} alt="PCB Making Facilities and Equipment" class="scaled-img" />
+        </div>
+      </div>
+
+      <!-- 子模块 2：PCB Assembly -->
+      <div class="facility-block">
+        <h3>PCB Assembly Facilities and Equipment</h3>
+        <p>
+          Our PCBA facilities feature 15 dedicated production lines supporting SMT, thru-hole, and mixed technology assembly. With high-speed pick-and-place machines, reflow ovens, AOI inspection, X-ray, and functional testing equipment, our team and assembly lines provide the same convenience and quality-assurance services for our customers.
+        </p>
+        <div class="facility-img-wrapper">
+          <Image src={facPcbaImg} alt="PCB Assembly Facilities and Equipment" class="scaled-img" />
+        </div>
+      </div>
+      <p class="back-to-nav"><a href="#page-nav">↑ Back to navigation</a></p>
+    </section>
+
+    <!-- 7. Quality Management -->
+    <section id="quality" class="section">
+      <h2>Quality Management</h2>
+      <p>
+        Shin developed a quality control system under the strategic policy <strong>"Quality is life"</strong>. We are committed to ensuring that Shin has the necessary controls and processes in place to deliver consistent quality that every customer should expect from their PCB partner.
+      </p>
+      <p>All our PCBs are manufactured to meet or exceed <strong>IPC-A-600 Class 2</strong> specifications.</p>
+      
+      <div class="facility-img-wrapper">
+        <Image src={qualityImg} alt="Quality Inspection and Testing at Shin" class="scaled-img" />
+      </div>
+      <p class="back-to-nav"><a href="#page-nav">↑ Back to navigation</a></p>
+    </section>
+
+    <!-- 8. Certifications -->
+    <section id="certifications" class="section">
+      <h2>Certifications</h2>
+      <p>We are proud to be certified by globally recognized standards, ensuring reliability for mission-critical industries.</p>
+      
+      <div class="full-image-wrapper">
+        <Image src={certsImg} alt="Shin PCB Certifications" class="cert-img" />
+      </div>
+      
+      <!-- 认证标签：不加粗，字号减小 -->
+      <div class="cert-list">
+        <span class="cert-badge">ISO 9001:2015</span>
+        <span class="cert-badge">ISO 14001:2015</span>
+        <span class="cert-badge">TS16949:2016</span>
+        <span class="cert-badge">UL:2019</span>
+        <span class="cert-badge">AS9100:2012</span>
+        <span class="cert-badge">RoHS Compliant</span>
+      </div>
+      <p class="back-to-nav"><a href="#page-nav">↑ Back to navigation</a></p>
+    </section>
+
+  </main>
+</Layout>
+
+<style>
+  html { scroll-behavior: smooth; }
+  
+  .products-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px 20px 80px;
+    font-family: "Times New Roman", Times, serif;
+    color: #1f2937;
+    line-height: 1.7;
+  }
+
+  /* 1. 页首宽幅 Banner */
+  .hero-banner {
+    width: 100%;
+    margin-bottom: 24px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+  }
+  .banner-img {
+    width: 100%;
+    height: auto;
+    max-height: 320px;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* 2. Overview 总览模块：包含标题、描述和导航框，底部自带分割线 */
+  .overview {
+    padding-top: 0;
+    padding-bottom: 32px;
+    margin-bottom: 32px;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  .overview h1 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    text-align: center; /* 👈 新增：标题居中 */
+  }
+  .overview .lead {
+    margin-bottom: 24px; /* 文字与下方导航框的间距 */
+  }
+
+  /* 3. 页内导航栏（位于模块内部，分割线之前） */
+  .page-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 20px;
+    border: 1px solid #111827;
+    background: #fff;
+    width: 100%;
+    /* 去掉 margin-bottom，由 .overview 的 padding-bottom 统一控制到分割线的距离 */
+  }
+  .page-nav a {
+    color: #1f2937;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    transition: color 0.2s;
+  }
+  .page-nav a:hover {
+    color: #2563eb;
+  }
+
+  /* 通用区块设置 */
+  .section {
+    padding-top: 32px;
+    margin-bottom: 32px;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 32px;
+  }
+  .section:last-child {
+    border-bottom: none;
+  }
+
+  h1 { font-size: 2.4rem; }
+  h2 { font-size: 1.8rem; margin-bottom: 20px; color: #111827; }
+  h3 { font-size: 1.3rem; margin-bottom: 12px; color: #111827; }
+  .lead { font-size: 1.15rem; color: #4b5563; }
+
+  /* 4. 产品卡片 */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-top: 24px;
+  }
+  .product-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+  }
+  .card-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  .card-content {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+  .card-content p { font-size: 0.95rem; color: #4b5563; margin-bottom: 16px; }
+  .card-content ul { padding-left: 20px; font-size: 0.95rem; color: #374151; margin-bottom: 24px; flex-grow: 1; }
+  .card-content li { margin-bottom: 6px; }
+  .btn-link { color: #2563eb; text-decoration: none; font-weight: 600; font-size: 0.95rem; margin-top: auto; }
+  .btn-link:hover { text-decoration: underline; }
+
+  /* 5. Assembly 图片在标题上方，间距紧凑 */
+  .assembly-image-wrapper {
+    margin-top: 0;
+    margin-bottom: 12px;
+  }
+
+  /* 大图通用样式 */
+  .full-image-wrapper {
+    margin: 24px 0;
+    text-align: center;
+  }
+  .facility-img-wrapper {
+    margin: 16px 0 24px 0;
+  }
+  .wide-img {
+    width: 100%;
+    max-height: 360px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+    display: block;
+  }
+
+  /* 按比例缩小，绝不放大 */
+  .scaled-img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 600px; 
+    border-radius: 8px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+    margin: 0 auto;
+  }
+
+  /* 认证图片：按原始比例缩小显示 */
+  .cert-img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 480px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+    margin: 0 auto;
+  }
+
+  /* 6. 参数表格占位符 */
+  .capability-block { margin-bottom: 32px; }
+  .table-placeholder {
+    background: #f8fafc;
+    border: 2px dashed #cbd5e1;
+    border-radius: 8px;
+    padding: 60px 20px;
+    text-align: center;
+    color: #64748b;
+    font-style: italic;
+    margin-top: 16px;
+  }
+
+  /* 7. Facilities 子模块 */
+  .facility-block {
+    margin-top: 32px;
+  }
+  .facility-block p {
+    color: #374151;
+  }
+
+  /* 8. 认证徽章：不加粗，字号减小 */
+  .cert-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .cert-badge {
+    background: #f0fdf4;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 400;
+  }
+  /* 👇 更新后的 Capabilities 参数表格样式 👇 */
+  .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 12px;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+  }
+  .cap-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: "Times New Roman", Times, serif; /* 全表 Times New Roman */
+    font-size: 0.85rem; /* 字号调小 */
+    line-height: 1.3; /* 行高收紧 */
+    background: #fff;
+    min-width: 640px;
+  }
+  .cap-table thead th {
+    background: #2563eb; /* 蓝色底 */
+    color: #fff;
+    font-weight: 600;
+    text-align: center; /* 表头字体居中 */
+    padding: 8px 12px; /* 内边距减小 */
+    white-space: nowrap;
+  }
+  .cap-table tbody td {
+    padding: 6px 12px; /* 内边距减小，压缩高度 */
+    border-bottom: 1px solid #e5e7eb;
+    vertical-align: top;
+    color: #374151;
+  }
+  .cap-table tbody td:first-child {
+    font-weight: 600;
+    color: #111827;
+    width: 22%;
+    background: #f9fafb;
+  }
+  .cap-table tbody tr:nth-child(even) td {
+    background: #fcfcfd;
+  }
+  .cap-table tbody tr:nth-child(even) td:first-child {
+    background: #f3f4f6;
+  }
+  .cap-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+  .cap-table tbody tr:hover td {
+    background: #f0f7ff;
+  }
+    /* 回到导航链接 */
+  .back-to-nav {
+    text-align: right;
+    margin-top: 20px;
+    margin-bottom: 0;
+  }
+  .back-to-nav a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.98rem;
+  }
+  .back-to-nav a:hover {
+    text-decoration: underline;
+  }
+</style>

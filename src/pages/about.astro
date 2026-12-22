@@ -1,0 +1,284 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { useTranslations } from '../i18n';
+import { Image } from 'astro:assets';
+
+// 导入图片（请确保文件名与 src/assets/ 中的文件一致）
+import bannerImg from '../assets/about-banner-2.webp';
+import productImg from '../assets/about-product.webp';
+import teamImg from '../assets/team-photo.webp';
+
+const t = useTranslations(Astro.currentLocale);
+---
+
+<Layout title={`About Us | ${t.site.name}`} description="Learn about Shin, a 20-year experienced PCB & PCBA manufacturer in Shenzhen. Discover our history, culture, and world-class manufacturing capabilities.">
+  <main class="about-container">
+    
+    <!-- 1. 页首大宽横幅（高度调小） -->
+    <div class="hero-banner">
+      <Image src={bannerImg} alt="Shin PCB Manufacturing Factory" width={1200} class="banner-img" />
+    </div>
+
+    <!-- 2. 页内导航栏（放在横幅图下、About Shin 标题上） -->
+    <nav class="page-nav">
+      <a href="#overview">Company Overview</a>
+      <a href="#history">Our History</a>
+      <a href="#culture">Culture</a>
+      <a href="#references">References</a>
+      <a href="#why-choose">Why choose us?</a>
+    </nav>
+
+    <!-- 3. Company Overview -->
+    <section id="overview" class="section">
+      <h1>About Shin</h1>
+      <h2 class="subtitle">Over 20-Year Experienced PCB & PCBA Manufacturer in Shenzhen</h2>
+      
+      <p>
+        Shin specializes in providing innovative, reliable, and cost-effective PCB & PCBA solutions applying to communication, industrial control, medical, automobile, electronics, aerospace, and military, etc.
+      </p>
+      <p>
+        Established in 2005, Shin has developed into a manufacturer with 513 employees, including 58 engineers and 41 quality control engineers. With over 20 years of experience in delivering high-quality, on-time PCB & PCBA, Shin is capable of quick turn, prototype, and scheduled releases of production quantities. Our monthly capability is <strong>40,000 m² for PCB</strong> and <strong>15 product lines for PCBA</strong>.
+      </p>
+
+      <!-- 第三段上方插入方形产品图 -->
+      <div class="product-image-wrapper">
+        <Image src={productImg} alt="High-density PCB board manufactured by Shin" class="square-img" />
+      </div>
+
+      <p>
+        We are committed to supplying printed circuit boards of various complexities and materials including rigid, flexible, rigid-flex, aluminum, ceramic, heavy copper, RF/microwave, HDI, and more. In addition, we offer full turnkey and partial turnkey services of PCB Assembly, including manufacturing bare circuit boards, sourcing materials and components, assembly, inspection and testing, packaging, and delivery.
+      </p>
+    </section>
+
+    <!-- 4. Our History -->
+    <section id="history" class="section">
+      <h2>Our History</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <h3>2005: Startup</h3>
+          <p>Built up as a PCB & PCBA trade company in Shenzhen.</p>
+        </div>
+        <div class="timeline-item">
+          <h3>Manufacturer</h3>
+          <p>Invested in the first in-house facility in Shenzhen with a capacity of 3,000 m²/month.</p>
+        </div>
+        <div class="timeline-item">
+          <h3>Scale Up</h3>
+          <p>Through the acquisition of another PCB factory in Dongguan, our PCB manufacturing capability increased to 10,000 m²/month.</p>
+        </div>
+        <div class="timeline-item">
+          <h3>Unionization</h3>
+          <p>Capability scaled up to 40,000 m²/month. We invested in facilities in Jiangxi Province in 2017, setting up 15 PCBA production lines.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Culture -->
+    <section id="culture" class="section">
+      <h2>Our Culture</h2>
+      <p>Shin's values are reflected in everything we do - from our focus on customers to our commitment to the community. We provide reliable products and services, serving customers with expertise, enthusiasm, and a code of ethics, honesty, and integrity.</p>
+      
+      <div class="culture-grid">
+        <div class="culture-box">
+          <h3>Core Values</h3>
+          <ul>
+            <li>Quality is fundamental for development</li>
+            <li>Advanced tech is the core of competitiveness</li>
+            <li>Thriving for company, community, and employee</li>
+          </ul>
+        </div>
+        <div class="culture-box">
+          <h3>Our Philosophy</h3>
+          <ul>
+            <li>Integrity</li>
+            <li>Win-win</li>
+            <li>Innovation</li>
+            <li>Teamwork</li>
+            <li>Thriving</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 员工合照 -->
+      <div class="team-image-wrapper">
+        <Image src={teamImg} alt="Shin PCB Team Members" class="team-img" />
+      </div>
+    </section>
+
+    <!-- 6. References -->
+    <section id="references" class="section">
+      <h2>Trusted by Global Industry Leaders</h2>
+      <p>For over two decades, Shin has been the trusted manufacturing partner for more than 10,000 active customers worldwide. Our PCB and PCBA solutions are widely utilized across diverse, high-demand sectors, including <strong>telecommunications, industrial control, medical devices, automotive, aerospace, and consumer electronics</strong>.</p>
+      <p>From fast-turn prototypes for emerging startups to large-scale volume production for established enterprises and industry leaders, our clients rely on our commitment to exceptional quality, competitive pricing, and on-time delivery.</p>
+      
+      <ul class="trust-list">
+        <li><strong>Proven Track Record:</strong> Successfully delivered millions of bare PCBs and assembled boards globally.</li>
+        <li><strong>Rigorous Quality Standards:</strong> Certified to ISO 9001, ISO 14001, TS16949, UL, and AS9100, ensuring absolute reliability for mission-critical industries.</li>
+        <li><strong>Long-Term Partnerships:</strong> Many of our top-tier clients have been with us for over a decade, validating our consistent service and manufacturing excellence.</li>
+      </ul>
+    </section>
+
+    <!-- 7. Why Choose Shin? -->
+    <section id="why-choose" class="section">
+      <h2>Why Choose Shin?</h2>
+      <div class="features-grid">
+        <div class="feature-item">
+          <h3>Advanced Technology</h3>
+          <p>From standard technology to complex, high-density, high-frequency, or high-TG circuit boards or boards with special materials.</p>
+        </div>
+        <div class="feature-item">
+          <h3>Competitive Prices</h3>
+          <p>Our experienced team works hard to offer the most competitive prices in the market while ensuring all boards are built to high-quality standards.</p>
+        </div>
+        <div class="feature-item">
+          <h3>Excellent Quality</h3>
+          <p>Fully automated production lines provide high quality and consistency. Our PCBs meet or exceed IPC-A-600 Class 2 standards.</p>
+        </div>
+        <div class="feature-item">
+          <h3>Quick Lead Time</h3>
+          <p>Our 24-hour facilities and latest PCB fabrication equipment allow us to provide fast and flexible lead times.</p>
+        </div>
+        <div class="feature-item">
+          <h3>State-of-the-Art Team</h3>
+          <p>Experienced sales staff, account managers, planners, technical support engineers, and fabrication staff are ready to meet your needs.</p>
+        </div>
+        <div class="feature-item">
+          <h3>Excellent Technical Support</h3>
+          <p>Extensive knowledge of industry requirements to improve manufacturability and identify cost reduction opportunities. Average 2-hour email response time.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</Layout>
+
+<style>
+  html { scroll-behavior: smooth; }
+  
+  .about-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+    font-family: "Times New Roman", Times, serif;
+    color: #1f2937;
+    line-height: 1.7;
+  }
+
+  /* 1. 页首大宽横幅 */
+  .hero-banner {
+    margin-bottom: 20px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  }
+  .banner-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    max-height: 260px; /* 👈 高度调小，可按需微调 */
+  }
+
+  /* 2. 页内导航栏（横幅图下、标题上） */
+  .page-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 32px;
+    padding: 12px 20px;
+    border: 1px solid #111827;
+    background: #fff;
+    width: 100%;
+  }
+  .page-nav a {
+    color: #1f2937;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    transition: color 0.2s;
+  }
+  .page-nav a:hover {
+    color: #2563eb;
+  }
+
+  /* 👇 标题居中 */
+  h1 { 
+    font-size: 2.5rem; 
+    margin-bottom: 8px; 
+    color: #111827; 
+    text-align: center; 
+  }
+
+  .subtitle { font-size: 1.4rem; color: #2563eb; font-weight: 600; margin-bottom: 24px; margin-top: 0; }
+  h2 { font-size: 1.8rem; margin-bottom: 24px; border-bottom: 1px solid #e5e7eb; padding-bottom: 8px; }
+  h3 { font-size: 1.2rem; margin-bottom: 8px; color: #111827; }
+
+  /* 统一段落字体大小 */
+  .about-container p {
+    font-size: 1.05rem;
+    margin-bottom: 16px;
+    color: #374151;
+  }
+
+  .section { margin-bottom: 60px; }
+
+  /* 方形产品图 */
+  .product-image-wrapper {
+    margin: 32px 0;
+    text-align: center;
+  }
+  .square-img {
+    border-radius: 8px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* 员工集体照 */
+  /* 员工集体照：直接限制外层容器，最稳 */
+  .team-image-wrapper {
+    max-width: 450px;   /* 控制整块图片最大宽度，可按需改成 400px 或 500px */
+    margin: 40px auto 0;
+    text-align: center;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  /* 后代选择器，保证一定命中 Astro 渲染出的 img */
+  .team-image-wrapper img,
+  .team-img {
+    display: block;
+    width: 100%;
+    max-width: 450px;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  }
+
+  /* 时间轴样式 */
+  .timeline { border-left: 3px solid #2563eb; padding-left: 24px; margin-left: 12px; }
+  .timeline-item { position: relative; margin-bottom: 32px; }
+  .timeline-item::before {
+    content: ""; position: absolute; left: -32px; top: 6px;
+    width: 14px; height: 14px; border-radius: 50%; background: #2563eb;
+    border: 3px solid #fff; box-shadow: 0 0 0 2px #2563eb;
+  }
+  .timeline-item:last-child { margin-bottom: 0; }
+
+  /* 企业文化网格 */
+  .culture-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 24px; }
+  .culture-box { background: #f8fafc; padding: 24px; border-radius: 8px; border: 1px solid #e2e8f0; }
+  .culture-box ul { padding-left: 20px; margin-bottom: 0; }
+  .culture-box li { margin-bottom: 8px; }
+
+  /* 信任背书列表 */
+  .trust-list { padding-left: 0; margin-top: 24px; list-style: none; }
+  .trust-list li { margin-bottom: 16px; background: #f9fafb; padding: 16px; border-radius: 8px; border-left: 4px solid #10b981; font-size: 0.95rem; }
+
+  /* 为什么选我们 */
+  .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+  .feature-item { padding: 24px; border: 1px solid #e5e7eb; border-radius: 8px; background: #fff; }
+  .feature-item p { margin-bottom: 0; color: #4b5563; font-size: 0.95rem; }
+</style>

@@ -1,23 +1,95 @@
+---
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { useTranslations } from "../i18n";
+
+interface Props {
+  title: string;
+  description?: string;
+  // 支持传入单个 Schema 对象，或多个 Schema 组成的数组
+  schema?: Record<string, any> | Record<string, any>[];
+}
+
+const { 
+  title, 
+  description = "High-quality PCB & PCBA manufacturing services from Shenzhen, China. Supporting advanced designs, HDI, heavy copper, and fast-turn prototypes.",
+  schema
+} = Astro.props;
+
+const t = useTranslations(Astro.currentLocale);
+
+// 用 origin 拼接路径，避免 Astro.site.href 尾部斜杠带来双斜杠
+const baseUrl = Astro.site ? Astro.site.origin : "https://my-pcb-geo-site.pages.dev";
+
+// 全站全局 Organization Schema
+const schemaData = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": t.site.name,
+  "legalName": t.site.legalName,
+  "url": baseUrl,
+  "logo": `${baseUrl}/logo.webp`,
+  "email": t.site.email,
+  "telephone": t.site.phone,
+  "sameAs": [
+    t.social.facebook,
+    t.social.linkedin,
+    t.social.instagram,
+    t.social.twitter
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "3rd Floor, Factory Building 2, Shichang Road, Lezhujiao, Huangmabu Community",
+    "addressLocality": "Shenzhen",
+    "addressRegion": "Guangdong",
+    "postalCode": t.site.zipCode,
+    "addressCountry": "CN"
+  }
+};
+
+// 页面级 Schema 统一转成数组，方便循环渲染
+const pageSchemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
+---
+
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    
+    <!-- 全局 Organization JSON-LD -->
+    <script type="application/ld+json" set:html={JSON.stringify(schemaData)} />
+
+    <!-- 页面级 JSON-LD（如 OfferCatalog、FAQPage 等） -->
+    {pageSchemas.map((s) => (
+      <script type="application/ld+json" set:html={JSON.stringify(s)} />
+    ))}
+  </head>
+  <body>
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+  </body>
 </html>
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
+<style is:global>
+  html {
+    font-size: 107.5%; /* 👈 默认 16px 变为约 17.2px，补偿 Times New Roman 偏小 */
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #1f2937;
+    line-height: 1.6;
+  }
 </style>

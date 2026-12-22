@@ -1,0 +1,114 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { useTranslations } from '../../i18n';
+import { getCollection } from 'astro:content';
+
+const t = useTranslations(Astro.currentLocale);
+const posts = await getCollection('blog');
+
+const grouped = new Map<number, typeof posts>();
+for (const post of posts) {
+  const year = post.data.pubDate.getFullYear();
+  if (!grouped.has(year)) grouped.set(year, []);
+  grouped.get(year)!.push(post);
+}
+for (const arr of grouped.values()) {
+  arr.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+}
+const years = [...grouped.keys()].sort((a, b) => b - a);
+
+const formatDate = (date: Date) => {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+};
+---
+
+<Layout title={`Blogs Archive | ${t.site.name}`} description="All technical articles by year from Shin.">
+  <main class="archive-container">
+    <h1>Blogs Archive</h1>
+
+    <div class="archive-layout">
+      <aside class="year-nav">
+        {years.map((year) => (
+          <a href={`#year-${year}`}>{year}</a>
+        ))}
+      </aside>
+
+      <div class="year-content">
+        {years.map((year) => (
+          <section id={`year-${year}`} class="year-section">
+            <h2>{year}</h2>
+            <ul class="post-list">
+              {grouped.get(year)!.map((post) => (
+                <li>
+                  <a href={`/blogs/${post.id}`} target="_blank" rel="noopener noreferrer">
+                    {post.data.title}
+                  </a>
+                  <span class="post-date">({formatDate(post.data.pubDate)})</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  html { scroll-behavior: smooth; }
+  .archive-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 48px 20px 80px;
+    font-family: "Times New Roman", Times, serif;
+    color: #1f2937;
+    line-height: 1.7;
+  }
+  .archive-container h1,
+  .archive-container h2,
+  .archive-container a,
+  .archive-container span {
+    font-family: "Times New Roman", Times, serif;
+  }
+
+  h1 { font-size: 2.3rem; margin-bottom: 32px; text-align: center; }
+  .archive-layout { display: flex; gap: 32px; align-items: flex-start; }
+  .year-nav {
+    display: flex; flex-direction: column; gap: 10px;
+    min-width: 110px; border: 1px solid #111827; padding: 16px;
+    background: #fff; position: sticky; top: 20px;
+  }
+  .year-nav a { color: #1f2937; text-decoration: underline; font-weight: 700; font-size: 1.05rem; }
+  .year-nav a:hover { color: #2563eb; }
+  .year-content { flex: 1; }
+  .year-section { margin-bottom: 36px; }
+  .year-section h2 { font-size: 1.5rem; border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; margin-bottom: 14px; }
+
+  .post-list { list-style: none; padding: 0; margin: 0; }
+  .post-list li {
+    position: relative;
+    padding-left: 22px;
+    margin-bottom: 12px;
+    font-size: 1.02rem;
+  }
+  .post-list li::before {
+    content: "◆";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #2563eb;
+    font-size: 0.85rem;
+  }
+
+  .post-list a { color: #2563eb; text-decoration: none; font-weight: 500; }
+  .post-list a:hover { text-decoration: underline; }
+  .post-date { color: #6b7280; font-size: 0.9rem; margin-left: 8px; }
+
+  @media (max-width: 700px) {
+    .archive-layout { flex-direction: column; }
+    .year-nav { position: static; flex-direction: row; flex-wrap: wrap; }
+  }
+</style>

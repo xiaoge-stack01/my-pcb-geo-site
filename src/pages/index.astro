@@ -1,71 +1,331 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { useTranslations } from '../i18n';
+import { Image } from 'astro:assets'; // 👈 引入 Astro 的内置图片组件
+
+// 👇 导入你刚才放进 src/assets/ 的图片
+import certImg from '../assets/certifications.png'; 
+import fabImg from '../assets/pcb-fabrication.jpg';
+import advImg from '../assets/advanced-pcb.jpg';
+import asmImg from '../assets/pcba-assembly.jpg';
+import aboutBannerImg from '../assets/about-banner.webp';
+
+// 👇 新增：导入 6 个流程图标
+import iconUpload from '../assets/icons/icon-upload.svg';
+import iconQuote from '../assets/icons/icon-quote.svg';
+import iconPayment from '../assets/icons/icon-payment.svg';
+import iconFab from '../assets/icons/icon-fabrication.svg';
+import iconDelivery from '../assets/icons/icon-delivery.svg';
+import iconConfirm from '../assets/icons/icon-confirm.svg';
+
+const t = useTranslations(Astro.currentLocale);
 ---
 
-<Layout title="PCB GEO 站点 | PCB 技术知识与资源">
-  <main>
+<Layout title={`${t.site.name} | ${t.site.slogan}`} description="Custom PCB & PCBA solutions from Shenzhen. HDI, heavy copper up to 18 oz, up to 50 layers, and fast-turn prototypes.">
+  
+  <main class="home-container">
+    
+    <!-- 1. Hero Section (首屏：左文右图) -->
     <section class="hero">
-      <h1>PCB 技术知识与资源</h1>
-      <p>
-        本站专注于 PCB（印制电路板）设计、制造与选型的基础知识与实用资源，
-        面向工程师、采购和爱好者提供清晰、可引用的技术内容。
-      </p>
+      <!-- 左侧文字内容 -->
+      <div class="hero-text">
+        <h1>Custom PCB & PCBA Solutions</h1>
+        <p class="lead">
+          Shin is capable of supporting advanced designs with demanding requirements of PCB manufacturing including HDI any layer, heavy copper up to 18 oz., Aspect ratio up to 20, microwave & RF boards, up to 50 layers, etc.
+        </p>
+        <div class="hero-actions">
+          <a href="/products" class="btn primary">Explore Products & Services</a>
+          <a href="/contact" class="btn secondary">Request a Quote</a>
+        </div>
+      </div>
+      
+      <!-- 右侧认证图片 -->
+      <div class="hero-cert">
+        <Image src={certImg} alt="Shin PCB Certifications (UL, ISO 9001, AS9100)" width={400} class="cert-img" />
+        <p class="certs-text">Certified with ISO 9001, ISO 14001, TS16949, UL, AS9100</p>
+      </div>
     </section>
 
-    <section class="topics">
-      <h2>主要内容方向</h2>
-      <ul>
-        <li><strong>PCB 设计基础</strong>：叠层、阻抗、布线规则与常见误区。</li>
-        <li><strong>制造与工艺</strong>：板厂能力、表面处理、打样流程与质量控制。</li>
-        <li><strong>选型与采购</strong>：板材、铜厚、阻焊与字符的实用选择建议。</li>
-        <li><strong>常见问题</strong>：面向实际项目的问答与排查思路。</li>
-      </ul>
+    <!-- 2. About Us Highlight (公司简介) -->
+    <section class="about-highlight">
+      <!-- 新增：顶部大图 -->
+      <div class="about-image-wrapper">
+        <Image src={aboutBannerImg} alt="Shin PCB Manufacturing Factory" width={1000} class="about-banner" />
+      </div>
+
+      <h2>Over 20-Year Experienced PCB & PCBA Manufacturer in Shenzhen</h2>
+      <p>
+        For over 20 years, Shin has been dedicated to delivering high-quality PCB & PCBA solutions to customers worldwide. We are widely recognized by our clients for competitive pricing, excellent quality, and reliable customer service.
+      </p>
+      <a href="/about" class="btn-link">Learn More About Us &rarr;</a>
     </section>
 
-    <section class="about">
-      <h2>关于本站</h2>
-      <p>
-        本站内容以可被搜索引擎和 AI 助手引用的方式组织，力求定义清晰、结构简洁。
-        如果你发现内容有误或有补充建议，欢迎通过站点后续提供的联系方式反馈。
-      </p>
+    <!-- 3. Product Showcase (产品展示) -->
+    <section class="product-showcase">
+      <h2>Our Products</h2>
+      <div class="grid">
+        <!-- 卡片 1 -->
+        <div class="card">
+          <Image src={fabImg} alt="Standard Multilayer PCB Manufacturing" width={400} class="card-img" />
+          <div class="card-content">
+            <h3>Printed Circuit Board Manufacturing</h3>
+            <ul>
+              <li>Layer count: 1-10 Layers</li>
+              <li>Materials: FR4, Aluminum, CEM-3, CEM-1</li>
+              <li>Finished copper: 1-6 oz</li>
+              <li>Min line trace/space: 4/4mil (0.1mm)</li>
+            </ul>
+            <p class="highlight-text">High quality PCB made in Shenzhen at a competitive price!</p>
+          </div>
+        </div>
+        
+        <!-- 卡片 2 -->
+        <div class="card">
+          <Image src={advImg} alt="Advanced PCB Fabrication (HDI, Heavy Copper)" width={400} class="card-img" />
+          <div class="card-content">
+            <h3>Advanced PCB Fabrication</h3>
+            <ul>
+              <li>Layer count: 1-50 Layers</li>
+              <li>Materials: FR-4, Rogers, Polyimide</li>
+              <li>Finished copper: 0.5-18 oz</li>
+              <li>Min line trace/space: 2/2mil (0.05mm)</li>
+            </ul>
+            <p class="highlight-text">Complex requirements for aerospace, 5G, and medical.</p>
+          </div>
+        </div>
+
+        <!-- 卡片 3 -->
+        <div class="card">
+          <Image src={asmImg} alt="PCBA Assembly Line" width={400} class="card-img" />
+          <div class="card-content">
+            <h3>PCB Assembly</h3>
+            <ul>
+              <li>Fulfillment: Turnkey, Kitted</li>
+              <li>Capabilities: SMT, Thru-hole, Parts sourcing</li>
+              <li>SMT Passive Down to 01005 size</li>
+            </ul>
+            <p class="highlight-text">Fast and Easy! Expertise you can Trust.</p>
+          </div>
+        </div>
+      </div>
+      <div class="center-action">
+        <a href="/products" class="btn primary">View All Capabilities</a>
+      </div>
     </section>
+
+    <!-- 4. Workflow (工作流程) -->
+    <section class="workflow">
+      <h2>How does Shin work?</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-icon"><Image src={iconUpload} alt="Upload Gerber File Icon" width={40} height={40} /></div>
+          <p>Upload Gerber File</p>
+        </div>
+        <div class="step">
+          <div class="step-icon"><Image src={iconQuote} alt="Get PCB Quote Icon" width={40} height={40} /></div>
+          <p>PCB Quote</p>
+        </div>
+        <div class="step">
+          <div class="step-icon"><Image src={iconPayment} alt="Payment Icon" width={40} height={40} /></div>
+          <p>Payment</p>
+        </div>
+        <div class="step">
+          <div class="step-icon"><Image src={iconFab} alt="PCB Fabrication Icon" width={40} height={40} /></div>
+          <p>Fabrication</p>
+        </div>
+        <div class="step">
+          <div class="step-icon"><Image src={iconDelivery} alt="Delivery Icon" width={40} height={40} /></div>
+          <p>Delivery</p>
+        </div>
+        <div class="step">
+          <div class="step-icon"><Image src={iconConfirm} alt="Confirm Received Icon" width={40} height={40} /></div>
+          <p>Confirm Received</p>
+        </div>
+      </div>      
+    
+      <div class="center-action">
+        <a href="/faq" class="btn secondary">View FAQ</a>
+      </div>
+    </section>
+
+    <!-- 5. Why Choose Us (信任背书与产能) -->
+    <section class="why-choose">
+      <h2>Why Choose Shin?</h2>
+      <p class="lead">As an experienced and well-known PCB manufacturer, Shin is well equipped to offer you expanded capabilities and excellent customer service for each order.</p>
+      
+      <div class="features-grid">
+        <div class="feature-item">
+          <h3>Strictest Quality Management</h3>
+          <p>Certified with ISO 9001, ISO 14001, TS16949, UL, AS9100, and RoHS standards.</p>
+        </div>
+        <div class="feature-item">
+          <h3>Best on time Delivery Record</h3>
+          <p>Fab + Assembly as Quick as One Day. Our 24-hour facilities ensure fast lead times.</p>
+        </div>
+        <div class="feature-item">
+          <h3>Experienced Support Team</h3>
+          <p>58 engineers and 41 QC engineers dedicated to your project's success.</p>
+        </div>
+        <div class="feature-item">
+          <h3>Over 20,000 Active Customers</h3>
+          <p>Trusted globally, with No Minimum Order (MOQ) and competitive pricing.</p>
+        </div>
+      </div>
+
+      <!-- 用列表和加粗突出 GEO 需要的核心数据 -->
+      <div class="geo-data-box">
+        <ul>
+          <li>Capable of <strong>40,000 m²</strong> PCB fabrication per month</li>
+          <li><strong>15 product lines</strong> for PCBA assembly</li>
+          <li><strong>513 employees</strong> including 58 engineers</li>
+          <li>Fab + Assembly as quick as <strong> 3-Day</strong></li>
+        </ul>
+      </div>
+    </section>
+
   </main>
 </Layout>
 
 <style>
-  main {
-    max-width: 760px;
+  .home-container {
+    max-width: 1100px;
     margin: 0 auto;
-    padding: 48px 20px 80px;
-    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-    line-height: 1.7;
-    color: #1f2937;
+    padding: 0 20px 80px;
+    font-family: "Times New Roman", Times, serif;
   }
 
-  .hero h1 {
-    font-size: 2rem;
-    margin-bottom: 12px;
+  /* 通用按钮 */
+  .btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    text-align: center;
+    transition: all 0.2s;
+  }
+  .btn.primary { background: #1f2937; color: #fff; }
+  .btn.primary:hover { background: #374151; }
+  .btn.secondary { background: #fff; color: #1f2937; border: 1px solid #d1d5db; }
+  .btn.secondary:hover { background: #f3f4f6; }
+  .btn-link { color: #2563eb; text-decoration: none; font-weight: 600; }
+  .btn-link:hover { text-decoration: underline; }
+  .center-action { text-align: center; margin-top: 32px; }
+
+  /* 1. Hero 区域 (左文右图布局) */
+  .hero {
+    display: flex;
+    flex-direction: row; /* 水平排列 */
+    align-items: flex-start; /* 👈 顶部对齐的关键 */
+    justify-content: space-between;
+    gap: 40px;
+    padding: 60px 0;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  
+  .hero-text { flex: 1; }
+  .hero h1 { font-size: 2.6rem; line-height: 1.2; margin-bottom: 16px; color: #111827; }
+  .hero .lead { font-size: 1.15rem; color: #4b5563; margin-bottom: 24px; }
+  
+  .hero-cert {
+    width: 320px; /* 控制认证区域的宽度，从而缩小图片 */
+    flex-shrink: 0;
+    text-align: center;
+    background: #f9fafb;
+    border: 1px dashed #d1d5db;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 80px; 
+  }
+  .cert-img { width: 100%; height: auto; object-fit: contain; margin-bottom: 12px; }
+  .certs-text { margin-top: 0; font-weight: 600; color: #374151; font-size: 0.9rem; }
+
+  /* 响应式：在手机屏幕上自动变成上下排列 */
+  @media (max-width: 768px) {
+    .hero { flex-direction: column; }
+    .hero-cert { width: 100%; margin-top: 0; }
   }
 
-  .hero p {
-    font-size: 1.05rem;
-    color: #4b5563;
+  /* 2. About 区域 (上方大图) */
+  .about-highlight {
+    padding: 60px 0;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  
+  .about-image-wrapper {
+    margin-bottom: 40px;
+    border-radius: 12px;
+    overflow: hidden; /* 让图片的角跟随边框变圆 */
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  }
+  
+  .about-banner {
+    width: 100%;
+    height: auto;
+    display: block;
   }
 
-  section {
-    margin-top: 40px;
+  .about-highlight h2 { font-size: 1.8rem; margin-bottom: 14px; text-align: center; }
+  .about-highlight p { font-size: 1.1rem; color: #4b5563; max-width: 800px; margin: 0 auto 16px auto; /* 上下16px，左右自动居中 */text-align: left; /* 文字本身靠左 */ }
+  
+  /* 处理最后一行文字的下边距，并让按钮居中 */
+  .about-highlight p:last-of-type {
+    margin-bottom: 24px;
+  }
+  .about-highlight .btn-link {
+    display: block;
+    text-align: center;
   }
 
-  h2 {
-    font-size: 1.3rem;
-    margin-bottom: 12px;
+  /* 3. 产品卡片 */
+  .product-showcase { padding: 60px 0; }
+  .product-showcase h2 { text-align: center; font-size: 2rem; margin-bottom: 40px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+  .card { border: 1px solid #e5e7eb; border-radius: 8px; overflow: hidden; background: #fff; display: flex; flex-direction: column; }
+  .card-img {
+    width: 100%;
+    height: 200px; /* 固定高度，保持三张卡片大小一致 */
+    object-fit: cover; /* 裁剪图片以填满容器，不拉伸变形 */
+    border-bottom: 1px solid #e5e7eb;
   }
+  .card-content { padding: 24px; flex-grow: 1; display: flex; flex-direction: column; }
+  .card-content h3 { font-size: 1.2rem; margin-bottom: 16px; }
+  .card-content ul { padding-left: 20px; color: #4b5563; font-size: 0.95rem; margin-bottom: 16px; flex-grow: 1; }
+  .card-content li { margin-bottom: 8px; }
+  .highlight-text { font-weight: 600; color: #1d4ed8; font-size: 0.95rem; margin: 0; }
 
-  ul {
-    padding-left: 1.2em;
+  /* 4. 工作流程 */
+  .workflow { padding: 60px 0; border-top: 1px solid #e5e7eb; text-align: center; }
+  .workflow h2 { font-size: 2rem; margin-bottom: 40px; }
+  .steps { display: flex; flex-wrap: wrap; justify-content: center; gap: 32px; }
+  .step { width: 140px; text-align: center; }
+  
+  /* 👇 替换的图标容器样式 👇 */
+  .step-icon { 
+    width: 80px; 
+    height: 80px; 
+    background: #f8fafc; /* 极浅的灰蓝色背景 */
+    border: 1px solid #e2e8f0;
+    border-radius: 50%; 
+    margin: 0 auto 16px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
   }
+  
+  .step p { font-size: 0.95rem; font-weight: 600; color: #374151; margin: 0; }
 
-  li {
-    margin-bottom: 8px;
-  }
+  /* 5. Why Choose Us */
+  .why-choose { padding: 60px 0; border-top: 1px solid #e5e7eb; }
+  .why-choose h2 { text-align: center; font-size: 2rem; margin-bottom: 16px; }
+  .why-choose .lead { text-align: left; font-size: 1.1rem; color: #4b5563; max-width: 800px; margin: 0 auto 40px auto; }
+  .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin-bottom: 40px; }
+  .feature-item { background: #f9fafb; padding: 24px; border-radius: 8px; border-left: 4px solid #2563eb; }
+  .feature-item h3 { font-size: 1.1rem; margin-bottom: 12px; color: #111827; }
+  .feature-item p { font-size: 0.95rem; color: #4b5563; margin: 0; }
+  
+  .geo-data-box { background: #1f2937; color: #f3f4f6; padding: 32px; border-radius: 8px; }
+  .geo-data-box ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .geo-data-box li { font-size: 1rem; }
+  .geo-data-box strong { color: #60a5fa; font-size: 1.2rem; display: block; margin-bottom: 4px; }
 </style>

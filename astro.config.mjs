@@ -6,6 +6,8 @@ import llms from 'astro-llms-md';
 export default defineConfig({
   site: "https://my-pcb-geo-site.pages.dev",
   integrations: [
-    llms(),
+    llms({
+      exclude: ["admin", "admin.html", "404", "404.html", "_astro"],
+    }),
   ],
 });

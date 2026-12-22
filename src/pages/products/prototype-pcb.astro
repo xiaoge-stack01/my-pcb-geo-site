@@ -1,0 +1,56 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { useTranslations } from '../../i18n';
+import { Image } from 'astro:assets';
+
+import bannerImg from '../../assets/prototype-pcb-banner.webp';
+import detailImg from '../../assets/prototype-pcb-detail.webp';
+
+const t = useTranslations(Astro.currentLocale);
+---
+
+<Layout title={`Quickturn / Prototype PCB | ${t.site.name}`} description="Fast-turn prototype PCB fabrication as quick as 1 day, no minimum order, free panelization, same premium processes as mass production.">
+  <main class="page">
+    <h1>Quickturn / Prototype PCB</h1>
+    <p>Whether you need prototypes or full-scale mass production, we provide services to fit your needs — with expertise you can trust.</p>
+
+    <!-- Key Capabilities 上方宽幅图 -->
+    <div class="sub-banner">
+      <Image src={bannerImg} alt="Quickturn and Prototype PCB Fabrication at Shin" class="banner-img" />
+    </div>
+
+    <h2>Key Capabilities</h2>
+    <ul>
+      <li><strong>Fast-turn:</strong> As quick as 1 day (2-layer PCB, small quantity)</li>
+      <li><strong>Lead time:</strong> Prototype or quickturn 3–7 work days (all parts ready)</li>
+      <li><strong>MOQ:</strong> No minimum order</li>
+      <li><strong>Processes:</strong> Same premier manufacturing processes as production boards</li>
+      <li><strong>Panelization:</strong> Free PCB file panelization service</li>
+      <li><strong>Data review:</strong> Engineering check and approval before fabrication</li>
+    </ul>
+
+    <!-- 页尾产品图 -->
+    <div class="detail-img-wrapper">
+      <Image src={detailImg} alt="Prototype PCB Sample Product" class="detail-img" />
+    </div>
+
+    <p class="cta"><a href="/contact">Request a fast prototype quote &rarr;</a></p>
+  </main>
+</Layout>
+
+<style>
+  .page { max-width: 800px; margin: 0 auto; padding: 48px 20px 80px; font-family: system-ui, sans-serif; line-height: 1.7; color: #1f2937; }
+  h1 { font-size: 2rem; margin-bottom: 16px; }
+  h2 { font-size: 1.3rem; margin-top: 32px; margin-bottom: 12px; }
+  li { margin-bottom: 6px; }
+
+  .sub-banner { margin: 28px 0 24px; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08); }
+  .banner-img { width: 100%; height: 240px; object-fit: cover; display: block; }
+
+  .detail-img-wrapper { margin: 36px 0 20px; text-align: center; }
+  .detail-img { display: block; max-width: 600px; width: 100%; height: auto; margin: 0 auto; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08); }
+
+  .cta { margin-top: 20px; }
+  .cta a { color: #2563eb; font-weight: 600; text-decoration: none; }
+  .cta a:hover { text-decoration: underline; }
+</style>
