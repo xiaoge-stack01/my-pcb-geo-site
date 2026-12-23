@@ -15,8 +15,6 @@ What is a PCB Stencil?
 
 ![PCB assembly tool](/images/blog/stencil-01.webp "PCB stencil designed for accurate SMT")
 
-![To get a perfect print of solder paste on the PCB pads]( "To avoid solder defects")
-
 PCB Stencil, also known as Steel mesh, is a sheet of stainless steel with laser cut openings used to transfer an accurate amount of solder paste to an accurate designated position on a bare PCB for surface mount components placement. The stencil is composed of stencil frame, wire mesh and steel sheet. There are many holes in the stencil, and the positions of these holes correspond to the positions that need to be printed on the PCB. Main function of stencil is to accurately deposit the right amount of solder paste on pads so that the solder joint between the pad and the component is perfect in terms of the electrical connection and mechanical strength.
 
 When in use, place the PCB under the stencil,  Once the stencil is properly aligned on top of the board, solder paste is applied over the openings.
