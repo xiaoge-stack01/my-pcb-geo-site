@@ -175,6 +175,7 @@ const serviceSchema = {
         <h3>PCB Making Capabilities</h3>
         <p>Our full PCB making capabilities are designed to meet stringent requirements across various industries.</p>
         
+        <div class="table-hint">Swipe left / right to view the full table →</div>
         <div class="table-responsive">
           <table class="cap-table">
             <thead>
@@ -226,6 +227,7 @@ const serviceSchema = {
         <h3>PCB Assembly Capabilities</h3>
         <p>We provide comprehensive PCBA services tailored to your specific project needs.</p>
         
+        <div class="table-hint">Swipe left / right to view the full table →</div>
         <div class="table-responsive">
           <table class="cap-table">
             <thead>
@@ -471,7 +473,7 @@ const serviceSchema = {
     display: block;
     width: auto;
     height: auto;
-    max-width: 600px; 
+    max-width: min(100%, 600px); 
     border-radius: 8px;
     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
     margin: 0 auto;
@@ -482,7 +484,7 @@ const serviceSchema = {
     display: block;
     width: auto;
     height: auto;
-    max-width: 480px;
+    max-width: min(100%, 480px);
     border-radius: 8px;
     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
     margin: 0 auto;
@@ -526,6 +528,15 @@ const serviceSchema = {
     font-size: 0.85rem;
     font-weight: 400;
   }
+
+  /* 表格滑动提示（仅移动端显示） */
+  .table-hint {
+    display: none;
+    font-size: 0.85rem;
+    color: #6b7280;
+    margin-bottom: 6px;
+  }
+
   /* 👇 更新后的 Capabilities 参数表格样式 👇 */
   .table-responsive {
     width: 100%;
@@ -590,4 +601,100 @@ const serviceSchema = {
   .back-to-nav a:hover {
     text-decoration: underline;
   }
+  
+  @media (max-width: 768px) {
+    .table-hint {
+      display: block;
+    }
+
+    .table-responsive {
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .cap-table {
+      min-width: 560px;
+      font-size: 0.78rem;
+      line-height: 1.35;
+    }
+
+    .cap-table thead th {
+      padding: 7px 10px;
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+
+    .cap-table tbody td {
+      padding: 6px 10px;
+      vertical-align: top;
+      overflow-wrap: anywhere;
+    }
+
+    .cap-table tbody td:first-child {
+      width: 28%;
+      min-width: 110px;
+      word-break: break-word;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .products-container {
+      padding: 16px 16px 60px;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+    }
+
+    .overview .lead {
+      font-size: 1.02rem;
+    }
+
+    .page-nav {
+      padding: 10px 14px;
+    }
+
+    .page-nav a {
+      font-size: 1rem;
+    }
+
+    .product-grid {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .banner-img {
+      max-height: 190px;
+    }
+
+    .wide-img {
+      max-height: 220px;
+    }
+
+    .cap-table {
+      font-size: 0.78rem;
+      min-width: 560px;
+    }
+
+    .cap-table thead th,
+    .cap-table tbody td {
+      padding: 6px 10px;
+    }
+
+    .table-responsive {
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .facility-block {
+      margin-top: 24px;
+    }
+
+    .back-to-nav {
+      margin-top: 14px;
+    }
+  }
+
 </style>

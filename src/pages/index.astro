@@ -328,4 +328,62 @@ const t = useTranslations(Astro.currentLocale);
   .geo-data-box ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
   .geo-data-box li { font-size: 1rem; }
   .geo-data-box strong { color: #60a5fa; font-size: 1.2rem; display: block; margin-bottom: 4px; }
+
+  @media (max-width: 768px) {
+    .home-container {
+      padding: 0 16px 60px;
+    }
+
+    .hero {
+      gap: 24px;
+      padding: 36px 0;
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+    }
+
+    .hero .lead {
+      font-size: 1.05rem;
+    }
+
+    .hero-cert {
+      width: 100%;
+      margin-top: 0;
+      padding: 16px;
+    }
+
+    .grid,
+    .product-grid {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .steps {
+      gap: 20px 14px;
+    }
+
+    .step {
+      width: 110px;
+    }
+
+    .step-icon {
+      width: 66px;
+      height: 66px;
+    }
+
+    .geo-data-box {
+      padding: 20px;
+    }
+
+    .geo-data-box ul {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .geo-data-box strong {
+      font-size: 1.15rem;
+    }
+  }
+
 </style>
